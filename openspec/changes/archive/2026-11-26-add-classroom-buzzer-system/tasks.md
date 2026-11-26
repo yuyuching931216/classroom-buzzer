@@ -21,9 +21,9 @@
 
 ## 4. Google Sheets API 串接
 
-- [ ] 4.1 實作 `src/sheets/client.js` 的匯入：`spreadsheets.get`（properties、merges）加上 `values.get`（FORMATTED_VALUE），再交給 locator，驗證：以 Service Account 對一份共用的單題範本副本手動匯入，得到 6 題
-- [ ] 4.2 實作匯出：只寫有勝者的題目，處理合併儲存格，使用 `values.batchUpdate`（RAW），驗證：手動匯出後在 Google Sheets 中確認答案寫在原本的作答格，其他儲存格不變
-- [ ] 4.3 把 API 錯誤（無效網址、403 沒有權限、404）轉成中文錯誤訊息，驗證：分別用錯誤網址與沒有共用的 Sheet 測試，老師端顯示對應訊息且狀態不變
+- [x] 4.1 實作 `src/sheets/client.js` 的匯入：`spreadsheets.get`（properties、merges）加上 `values.get`（FORMATTED_VALUE），再交給 locator，驗證：以 Service Account 對一份共用的單題範本副本手動匯入，得到 6 題
+- [x] 4.2 實作匯出：只寫有勝者的題目，處理合併儲存格，使用 `values.batchUpdate`（RAW），驗證：手動匯出後在 Google Sheets 中確認答案寫在原本的作答格，其他儲存格不變
+- [x] 4.3 把 API 錯誤（無效網址、403 沒有權限、404）轉成中文錯誤訊息，驗證：分別用錯誤網址與沒有共用的 Sheet 測試，老師端顯示對應訊息且狀態不變
 
 ## 5. 伺服器與即時同步
 
@@ -32,15 +32,15 @@
 
 ## 6. 前端介面
 
-- [ ] 6.1 `public/index.html`：選擇老師或學生，驗證：點選後分別進入對應頁面，不要求密碼
-- [ ] 6.2 老師端：組數設定、貼網址匯入（顯示題號清單或錯誤）、開始／結束按鈕（依階段啟用或停用）、即時作答狀況表（每題的勝者與後到答案、順序）、結果與匯出按鈕，驗證：依 participant-access、activity-lifecycle、guided-notes-sheets 的 scenario 手動操作一遍
-- [ ] 6.3 學生端：選組（組數未設定時顯示提示）、依階段顯示等待／作答／結果畫面、每題的輸入框與送出鈕（送出後鎖定並顯示自己的答案）、錯誤提示，驗證：依 buzz-answering 的 scenario 手動操作，確認看不到其他組資訊
+- [x] 6.1 `public/index.html`：選擇老師或學生，驗證：點選後分別進入對應頁面，不要求密碼
+- [x] 6.2 老師端：組數設定、貼網址匯入（顯示題號清單或錯誤）、開始／結束按鈕（依階段啟用或停用）、即時作答狀況表（每題的勝者與後到答案、順序）、結果與匯出按鈕，驗證：依 participant-access、activity-lifecycle、guided-notes-sheets 的 scenario 手動操作一遍
+- [x] 6.3 學生端：選組（組數未設定時顯示提示）、依階段顯示等待／作答／結果畫面、每題的輸入框與送出鈕（送出後鎖定並顯示自己的答案）、錯誤提示，驗證：依 buzz-answering 的 scenario 手動操作，確認看不到其他組資訊
 
 ## 7. 文件與整合驗證
 
-- [ ] 7.1 撰寫 `README.md`：功能簡介、Service Account 建立與 Sheets API 啟用步驟、Sheet 共用、`.env` 設定、啟動方式、Guided Notes 格式需求（「題號」、「作答」標題），驗證：依 README 從零開始操作可以成功啟動
-- [ ] 7.2 端對端手動驗證：老師加上至少 2 組學生走完「設定組數 → 匯入 → 開始 → 多組搶答（含後到、重複送出）→ 結束 → 檢視結果 → 匯出」，並用一份版面不同的自製 Guided Notes 再跑一次匯入與匯出，驗證：所有 spec scenario 都符合，Google Sheet 寫入正確
-- [ ] 7.3 掃描 repo 確認沒有金鑰或機敏資料（`git ls-files` 加上 grep `private_key`），提交並推送到 GitHub，驗證：GitHub repo 是最新版本且不含 credentials
+- [x] 7.1 撰寫 `README.md`：功能簡介、Service Account 建立與 Sheets API 啟用步驟、Sheet 共用、`.env` 設定、啟動方式、Guided Notes 格式需求（「題號」、「作答」標題），驗證：依 README 從零開始操作可以成功啟動
+- [x] 7.2 端對端手動驗證：老師加上至少 2 組學生走完「設定組數 → 匯入 → 開始 → 多組搶答（含後到、重複送出）→ 結束 → 檢視結果 → 匯出」，並用一份版面不同的自製 Guided Notes 再跑一次匯入與匯出，驗證：所有 spec scenario 都符合，Google Sheet 寫入正確
+- [x] 7.3 掃描 repo 確認沒有金鑰或機敏資料（`git ls-files` 加上 grep `private_key`），提交並推送到 GitHub，驗證：GitHub repo 是最新版本且不含 credentials
 
 ## Workflow follow-up
 
