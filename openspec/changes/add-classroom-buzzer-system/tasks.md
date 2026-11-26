@@ -2,22 +2,22 @@
 
 ## 1. 專案初始化與版本控制
 
-- [ ] 1.1 執行 `git init`，建立 `.gitignore`（排除 `node_modules/`、`credentials/`、`.env`），驗證：`git status` 中看不到 credentials 與 .env
-- [ ] 1.2 建立 `package.json`，安裝 `express`、`socket.io`、`googleapis`，設定 `npm start` 與 `npm test`（`node --test`），驗證：`npm install` 成功，`npm test` 可以執行（此時 0 個測試）
-- [ ] 1.3 建立 design D6 的目錄結構與 `.env.example`（只寫 `GOOGLE_APPLICATION_CREDENTIALS=./credentials/service-account.json`、`PORT=3000`），驗證：檔案存在且不含真實金鑰
-- [ ] 1.4 使用 `gh repo create` 建立 GitHub repo 並推送初始 commit，驗證：`git remote -v` 有 origin，GitHub 上看得到 commit
+- [x] 1.1 執行 `git init`，建立 `.gitignore`（排除 `node_modules/`、`credentials/`、`.env`），驗證：`git status` 中看不到 credentials 與 .env
+- [x] 1.2 建立 `package.json`，安裝 `express`、`socket.io`、`googleapis`，設定 `npm start` 與 `npm test`（`node --test`），驗證：`npm install` 成功，`npm test` 可以執行（此時 0 個測試）
+- [x] 1.3 建立 design D6 的目錄結構與 `.env.example`（只寫 `GOOGLE_APPLICATION_CREDENTIALS=./credentials/service-account.json`、`PORT=3000`），驗證：檔案存在且不含真實金鑰
+- [x] 1.4 使用 `gh repo create` 建立 GitHub repo 並推送初始 commit，驗證：`git remote -v` 有 origin，GitHub 上看得到 commit
 
 ## 2. 活動狀態機（activity-lifecycle、participant-access、buzz-answering 的核心邏輯）
 
-- [ ] 2.1 實作 `src/activity.js`：階段轉移（import/start/end）、組數設定與鎖定、非法轉移回傳錯誤，驗證：`test/activity.test.js` 涵蓋 activity-lifecycle 各 scenario 與組數驗證，全部通過
-- [ ] 2.2 實作送出邏輯：空白拒絕、非搶答中拒絕、每組每題一次、依接收順序判定勝者、後到答案保留但不採用，驗證：測試涵蓋 buzz-answering 的「First group wins」、「Questions judged independently」、「Resubmit same question」、「Submit after question taken」，全部通過
-- [ ] 2.3 實作依角色過濾的 snapshot（teacher 完整資料／group 只有自己的答案／ENDED 時的 results，沒人作答顯示為無），驗證：測試確認 group snapshot 不含其他組資料，也看不出題目是否已被搶走
+- [x] 2.1 實作 `src/activity.js`：階段轉移（import/start/end）、組數設定與鎖定、非法轉移回傳錯誤，驗證：`test/activity.test.js` 涵蓋 activity-lifecycle 各 scenario 與組數驗證，全部通過
+- [x] 2.2 實作送出邏輯：空白拒絕、非搶答中拒絕、每組每題一次、依接收順序判定勝者、後到答案保留但不採用，驗證：測試涵蓋 buzz-answering 的「First group wins」、「Questions judged independently」、「Resubmit same question」、「Submit after question taken」，全部通過
+- [x] 2.3 實作依角色過濾的 snapshot（teacher 完整資料／group 只有自己的答案／ENDED 時的 results，沒人作答顯示為無），驗證：測試確認 group snapshot 不含其他組資料，也看不出題目是否已被搶走
 
 ## 3. Guided Notes 定位（guided-notes-sheets 純邏輯）
 
-- [ ] 3.1 實作 `src/sheets/locator.js` 的 `locateQuestions(grid)`：依「題號」、「作答」標題列定位、題號 regex、錯誤（沒有標題列、沒有題目、題號重複），驗證：以單題範本內容建立 fixture，測試得到 6 題、填空格都在 G 欄的對應列
-- [ ] 3.2 加入「不同版面」測試：標題列與欄位移位後仍然能正確定位；找不到標題列時回傳錯誤，驗證：`npm test` 通過
-- [ ] 3.3 實作 Sheets URL 解析（spreadsheetId、gid）、0-based 座標轉 A1 notation（含工作表名稱的 quoting）、合併儲存格轉左上角，驗證：單元測試通過
+- [x] 3.1 實作 `src/sheets/locator.js` 的 `locateQuestions(grid)`：依「題號」、「作答」標題列定位、題號 regex、錯誤（沒有標題列、沒有題目、題號重複），驗證：以單題範本內容建立 fixture，測試得到 6 題、填空格都在 G 欄的對應列
+- [x] 3.2 加入「不同版面」測試：標題列與欄位移位後仍然能正確定位；找不到標題列時回傳錯誤，驗證：`npm test` 通過
+- [x] 3.3 實作 Sheets URL 解析（spreadsheetId、gid）、0-based 座標轉 A1 notation（含工作表名稱的 quoting）、合併儲存格轉左上角，驗證：單元測試通過
 
 ## 4. Google Sheets API 串接
 
@@ -27,8 +27,8 @@
 
 ## 5. 伺服器與即時同步
 
-- [ ] 5.1 實作 `src/server.js`：Express 靜態頁面、Socket.IO rooms（teacher、group:n）、老師事件（setGroupCount/import/start/end/export）、學生事件（joinGroup/submit with ack），驗證：`npm start` 後伺服器啟動，console 沒有錯誤
-- [ ] 5.2 實作連線時送出 snapshot，以及每次狀態變更時依 design D5 廣播，驗證：開兩個學生分頁加一個老師分頁，老師開始或結束搶答時，學生分頁不需要重新整理就切換畫面
+- [x] 5.1 實作 `src/server.js`：Express 靜態頁面、Socket.IO rooms（teacher、group:n）、老師事件（setGroupCount/import/start/end/export）、學生事件（joinGroup/submit with ack），驗證：`npm start` 後伺服器啟動，console 沒有錯誤
+- [x] 5.2 實作連線時送出 snapshot，以及每次狀態變更時依 design D5 廣播，驗證：開兩個學生分頁加一個老師分頁，老師開始或結束搶答時，學生分頁不需要重新整理就切換畫面
 
 ## 6. 前端介面
 

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>學生端｜課堂搶答系統</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <div class="header">
+      <h1 id="title">學生端</h1>
+      <div class="row">
+        <span id="phase" class="badge">連線中…</span>
+        <button id="btnLeave" class="btn hidden">更換組別</button>
+      </div>
+    </div>
+
+    <!-- Group selection -->
+    <section id="viewJoin" class="card hidden">
+      <h2>選擇組別</h2>
+      <p id="joinClosed" class="muted hidden">老師尚未開放選組，請稍候。</p>
+      <div id="joinForm" class="row hidden">
+        <select id="groupSelect"></select>
+        <button id="btnJoin" class="btn primary">加入</button>
+      </div>
+      <div id="joinMsg" class="msg"></div>
+    </section>
+
+    <!-- Waiting for start -->
+    <section id="viewWaiting" class="card waiting hidden">
+      等待老師開始搶答…
+    </section>
+
+    <!-- Answering -->
+    <section id="viewAnswering" class="card hidden">
+      <h2>作答（每題送出後無法修改）</h2>
+      <div id="questionList"></div>
+      <div id="answerMsg" class="msg"></div>
+    </section>
+
+    <!-- Results -->
+    <section id="viewResults" class="card hidden">
+      <h2>搶答結果</h2>
+      <table>
+        <thead><tr><th>題號</th><th>搶答成功組別</th><th>答案</th><th>本組答案</th></tr></thead>
+        <tbody id="resultBody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="common.js"></script>
+  <script src="student.js"></script>
+</body>
+</html>

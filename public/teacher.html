@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>老師端｜課堂搶答系統</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <div class="header">
+      <h1>老師端</h1>
+      <span id="phase" class="badge">連線中…</span>
+    </div>
+
+    <section class="card">
+      <h2>1. 設定組數</h2>
+      <div class="row">
+        <input id="groupCount" type="number" min="1" step="1" placeholder="例如 6">
+        <button id="btnGroupCount" class="btn">設定</button>
+        <span id="groupCountInfo" class="muted"></span>
+      </div>
+      <div id="groupMsg" class="msg"></div>
+    </section>
+
+    <section class="card">
+      <h2>2. 匯入 Guided Notes</h2>
+      <div class="row">
+        <input id="sheetUrl" class="grow" type="url" placeholder="貼上 Google Sheets 網址 (https://docs.google.com/spreadsheets/d/...)">
+        <button id="btnImport" class="btn">匯入</button>
+      </div>
+      <div id="importInfo" class="muted"></div>
+      <div id="importMsg" class="msg"></div>
+    </section>
+
+    <section class="card">
+      <h2>3. 搶答控制</h2>
+      <div class="row">
+        <button id="btnStart" class="btn primary">開始搶答</button>
+        <button id="btnEnd" class="btn danger">結束搶答</button>
+        <button id="btnExport" class="btn">匯出答案至 Google Sheet</button>
+      </div>
+      <div id="controlMsg" class="msg"></div>
+    </section>
+
+    <section class="card">
+      <h2 id="tableTitle">作答狀況</h2>
+      <p id="emptyHint" class="muted">尚未匯入題目</p>
+      <table id="statusTable" class="hidden">
+        <thead>
+          <tr><th>題號</th><th>搶答成功組別</th><th>答案</th><th>其他組別送出（依順序）</th></tr>
+        </thead>
+        <tbody id="statusBody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="common.js"></script>
+  <script src="teacher.js"></script>
+</body>
+</html>
