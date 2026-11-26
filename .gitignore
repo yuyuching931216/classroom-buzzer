@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Secrets / credentials (never commit)
+credentials/
+.env
+.env.*
+!.env.example
+
+# Local Claude settings
+.claude/settings.local.json
+
+# Course handout (contains TA contact info)
+期末專題說明.pdf
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/

@@ -1,0 +1,4 @@
+- 任何實作皆需符合"E:\NCU HW\4-1\Software Engineering\Project\期末專題說明.pdf"內的規格，不需要實作文件內的[額外功能]
+- 範本放在./sample中
+- 使用openspec
+- 需要同步到github上
