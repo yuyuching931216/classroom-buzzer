@@ -165,8 +165,17 @@ class Activity {
     return this.questions
       .map((q) => ({ q, first: this.submissions.get(q.number)[0] }))
       .filter(({ first }) => first)
-      .map(({ q, first }) => ({ number: q.number, answerCell: q.answerCell, answer: first.answer }));
+      .map(({ q, first }) => ({
+        number: q.number,
+        answerCell: q.answerCell,
+        answer: formatExportValue(first.group, first.answer),
+      }));
   }
 }
 
-module.exports = { Activity, ActivityError, Phase };
+/** Text written into the Guided Notes blank cell, e.g. "第 3 組：CPU". */
+function formatExportValue(group, answer) {
+  return `第 ${group} 組：${answer}`;
+}
+
+module.exports = { Activity, ActivityError, Phase, formatExportValue };

@@ -134,7 +134,7 @@ test('full activity flow with two groups', async (t) => {
 
   // Export writes winners only
   assert.deepEqual(await teacher.call('teacher:export'), { ok: true, updatedCells: 2 });
-  assert.deepEqual(sheets.exported.map((e) => [e.number, e.answer]), [[1, 'CPU'], [2, '0']]);
+  assert.deepEqual(sheets.exported.map((e) => [e.number, e.answer]), [[1, '第 1 組：CPU'], [2, '第 2 組：0']]);
 
   // Late joiner sees current phase immediately
   const late = client('student');

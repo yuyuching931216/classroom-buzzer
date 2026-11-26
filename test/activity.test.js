@@ -181,5 +181,12 @@ test('export entries contain winners only and require ENDED', () => {
   a.submit(2, 1, 'X');
   assertCode(() => a.exportEntries(), 'CANNOT_EXPORT');
   a.end();
-  assert.deepEqual(a.exportEntries(), [{ number: 1, answerCell: QUESTIONS[0].answerCell, answer: 'CPU' }]);
+  assert.deepEqual(a.exportEntries(), [{ number: 1, answerCell: QUESTIONS[0].answerCell, answer: '第 1 組：CPU' }]);
+});
+
+test('export value format is "第 <group> 組：<answer>"', () => {
+  const a = answering();
+  a.submit(3, 1, 'CPU');
+  a.end();
+  assert.equal(a.exportEntries()[0].answer, '第 3 組：CPU');
 });

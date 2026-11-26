@@ -63,11 +63,11 @@ test('import uses gid sheet and locates questions relative to A1', async () => {
 test('export writes winners into merged blank cells', async () => {
   const { api, calls } = fakeApi();
   const sheet = { spreadsheetId: 'abc123', sheetId: 42, sheetTitle: '學習單' };
-  const res = await exportAnswers(sheet, [{ number: 1, answerCell: { row: 4, col: 7 }, answer: 'CPU' }], api);
+  const res = await exportAnswers(sheet, [{ number: 1, answerCell: { row: 4, col: 7 }, answer: '第 3 組：CPU' }], api);
   assert.equal(res.updatedCells, 1);
   assert.deepEqual(calls.batchUpdate[0].requestBody, {
     valueInputOption: 'RAW',
-    data: [{ range: "'學習單'!G5", values: [['CPU']] }],
+    data: [{ range: "'學習單'!G5", values: [['第 3 組：CPU']] }],
   });
 });
 
