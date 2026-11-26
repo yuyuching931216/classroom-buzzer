@@ -9,5 +9,5 @@
 
 ## 2. 整合驗證
 
-- [ ] 2.1 手動匯出到真的 Google Sheet，確認填空格內容為 `第 x 組：答案`，沒有人作答的題目保持原樣，驗證：在 Google Sheets 中目視確認
+- [x] 2.1 手動匯出到真的 Google Sheet，確認填空格內容為 `第 x 組：答案`，沒有人作答的題目保持原樣，驗證：在 Google Sheets 中目視確認
 - [x] 2.2 commit 並推送到 GitHub，驗證：`git status` 顯示和 `origin/main` 同步
